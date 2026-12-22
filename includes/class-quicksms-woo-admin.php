@@ -48,7 +48,9 @@ final class Quicksms_Woo_Admin {
 		<p class="description">
 			<?php
 			echo esc_html__( 'You can use:', 'quicksms' ) . ' ';
-			echo '<code>' . esc_html( implode( '</code> <code>', array_map( static function ( $p ) { return '{' . $p . '}'; }, Quicksms_Woo_Settings::PLACEHOLDERS ) ) ) . '</code>';
+			foreach ( Quicksms_Woo_Settings::PLACEHOLDERS as $placeholder ) {
+				echo '<code>{' . esc_html( $placeholder ) . '}</code> ';
+			}
 			?>
 		</p>
 
