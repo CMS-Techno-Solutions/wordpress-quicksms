@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       QuickSMS
  * Plugin URI:        https://github.com/CMS-Techno-Solutions/wordpress-quicksms
- * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): signed requests, a test-send page and a simple function other plugins and themes can call.
- * Version:           0.1.0
+ * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): WooCommerce order messages, signed requests, a test-send page and a simple function other plugins and themes can call.
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            CMS Techno Solutions
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QUICKSMS_VERSION', '0.1.0' );
+define( 'QUICKSMS_VERSION', '0.2.0' );
 define( 'QUICKSMS_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-quicksms-signature.php';
@@ -38,4 +38,35 @@ add_action(
 	},
 	10,
 	3
+);
+
+// WooCommerce order messages, only when WooCommerce is there.
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/includes/class-quicksms-woo-settings.php';
+		require_once __DIR__ . '/includes/class-quicksms-woo-template.php';
+		require_once __DIR__ . '/includes/class-quicksms-woo.php';
+		Quicksms_Woo::init();
+
+		if ( is_admin() ) {
+			require_once __DIR__ . '/includes/class-quicksms-woo-admin.php';
+			Quicksms_Woo_Admin::init();
+		}
+	},
+	20
+);
+
+// Tell WooCommerce the plugin works with its high-performance order storage: it reads orders only through WooCommerce.
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', QUICKSMS_FILE, true );
+		}
+	}
 );

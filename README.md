@@ -4,6 +4,7 @@ Send SMS from WordPress through [QuickSMS](https://quicksms.lk), the SMS gateway
 
 - A settings page for the API key, signing secret and sender ID, with a balance check and a test message
 - `quicksms_send()` so other plugins and themes can send an SMS with one line
+- WooCommerce order messages: text the customer when an order reaches a status you choose, and optionally text yourself for each new order
 - Signed requests for keys that "require signed requests"
 - A reference on every send: a repeated try never sends or charges twice
 
@@ -25,6 +26,21 @@ define( 'QUICKSMS_API_KEY', 'sk_live_...' );
 define( 'QUICKSMS_SIGNING_SECRET', '...' );   // only for a key that requires signed requests
 define( 'QUICKSMS_SENDER_ID', 'MYSHOP' );
 ```
+
+## WooCommerce order messages
+
+With WooCommerce active, **Settings > QuickSMS** has a "WooCommerce order messages" section. Nothing is sent until you turn a status on.
+
+- **Statuses:** order received (processing), on hold, completed, cancelled, refunded and payment failed. Each has its own text.
+- **Placeholders:** `{first_name}`, `{last_name}`, `{order_number}`, `{order_total}`, `{status}`, `{site_name}`.
+- **Who gets it:** the customer's billing phone number (Sri Lankan numbers can be written `0771234567`). An order with no phone gets nothing.
+- **Owner alert:** tick "Text me when a new order comes in" and give your number. You get one text per order, when it is paid or put on hold.
+- **Background:** messages are sent after the page finishes (WooCommerce's Action Scheduler, or WP-Cron if that is missing), so checkout is never slowed down. If QuickSMS is busy or down, the plugin tries again, up to 3 times in all.
+- **Once only:** each message has its own reference (`wc-<order id>-<c or a>-<status>`) and the order remembers it was sent, so a repeat never sends or charges twice.
+- **On the order:** every send, and every refusal (for example "Not enough credits"), is written as an order note.
+- Works with WooCommerce's high-performance order storage.
+
+Send these messages only to people who have given you their number for order updates; that is your responsibility as the shop.
 
 ## Send a message from code
 

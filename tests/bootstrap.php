@@ -32,10 +32,42 @@ class WP_Error {
 }
 
 $GLOBALS['quicksms_test'] = array(
-	'options' => array(),
-	'actions' => array(),
-	'filters' => array(),
+	'options'   => array(),
+	'actions'   => array(),
+	'filters'   => array(),
+	'scheduled' => array(),
+	'orders'    => array(),
 );
+
+function __( $text ) {
+	return $text;
+}
+
+function sanitize_textarea_field( $value ) {
+	return trim( strip_tags( (string) $value ) );
+}
+
+function wp_strip_all_tags( $value ) {
+	return trim( strip_tags( (string) $value ) );
+}
+
+function get_bloginfo( $what = '' ) {
+	return 'Lanka Shop';
+}
+
+function wp_schedule_single_event( $time, $hook, $args = array() ) {
+	$GLOBALS['quicksms_test']['scheduled'][] = array( 'time' => $time, 'hook' => $hook, 'args' => $args );
+
+	return true;
+}
+
+function wc_get_order( $id ) {
+	return isset( $GLOBALS['quicksms_test']['orders'][ $id ] ) ? $GLOBALS['quicksms_test']['orders'][ $id ] : false;
+}
+
+function wc_get_order_status_name( $status ) {
+	return ucfirst( $status );
+}
 
 function is_wp_error( $thing ) {
 	return $thing instanceof WP_Error;
@@ -70,3 +102,6 @@ require_once dirname( __DIR__ ) . '/includes/class-quicksms-exception.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-client.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-settings.php';
 require_once dirname( __DIR__ ) . '/includes/functions.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-settings.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-template.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo.php';

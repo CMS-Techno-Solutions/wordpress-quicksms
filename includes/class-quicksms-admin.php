@@ -210,6 +210,13 @@ final class Quicksms_Admin {
 				</form>
 			<?php endif; ?>
 
+			<?php
+			/**
+			 * Other parts of the plugin (WooCommerce) add their settings here.
+			 */
+			do_action( 'quicksms_settings_page_after' );
+			?>
+
 			<hr />
 			<h2><?php esc_html_e( 'For developers', 'quicksms' ); ?></h2>
 			<p><?php esc_html_e( 'Other plugins and themes can send a message with:', 'quicksms' ); ?></p>

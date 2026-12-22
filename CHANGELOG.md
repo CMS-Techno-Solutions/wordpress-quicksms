@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0
+
+- WooCommerce order messages: a text to the customer when an order reaches a status you turn on (processing, on hold, completed, cancelled, refunded, payment failed), with your own wording and placeholders, and an optional alert to you for each new order.
+- Sent in the background, never twice for the same order and status, retried when QuickSMS is busy, and noted on the order.
+- Declares compatibility with WooCommerce's high-performance order storage.
+
 ## v0.1.0
 
 First release.
