@@ -144,14 +144,34 @@ final class Quicksms_Woo {
 			return mb_substr( trim( preg_replace( '/[\x00-\x1F\x7F]+/u', ' ', (string) $text ) ), 0, 30 );
 		};
 
-		return array(
+		$values = array(
 			'order_number' => (string) $order->get_order_number(),
-			// WooCommerce puts a non-breaking space in "Rs 1,500.00"; in an SMS that would turn a plain-text message into a costlier Unicode one.
-			'order_total'  => trim( preg_replace( '/[\s\x{00A0}]+/u', ' ', html_entity_decode( wp_strip_all_tags( $order->get_formatted_order_total() ), ENT_QUOTES, 'UTF-8' ) ) ),
+			'order_total'  => self::total_text( $order ),
 			'first_name'   => $clean( $order->get_billing_first_name() ),
 			'last_name'    => $clean( $order->get_billing_last_name() ),
 			'status'       => (string) wc_get_order_status_name( $order->get_status() ),
 			'site_name'    => $clean( get_bloginfo( 'name' ) ),
 		);
+
+		/**
+		 * Change the values a message can use, or add your own ({my_word}) for the shop's templates.
+		 *
+		 * @param array<string,string> $values The values by placeholder name.
+		 * @param WC_Order             $order  The order.
+		 */
+		return apply_filters( 'quicksms_woo_values', $values, $order );
+	}
+
+	/**
+	 * The order total as plain text with the currency CODE ("LKR 1,500.00"), not WooCommerce's symbol. Some symbols (the Sri
+	 * Lankan rupee's Sinhala "රු") are not in the basic SMS alphabet, and one such letter makes the whole message a Unicode
+	 * message: 70 characters to a part instead of 160, so it costs more.
+	 *
+	 * @param WC_Order $order The order.
+	 */
+	private static function total_text( $order ) {
+		$decimals = function_exists( 'wc_get_price_decimals' ) ? (int) wc_get_price_decimals() : 2;
+
+		return trim( $order->get_currency() . ' ' . number_format( (float) $order->get_total(), $decimals, '.', ',' ) );
 	}
 }

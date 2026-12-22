@@ -37,6 +37,14 @@ class Fake_Order {
 		return $this->total;
 	}
 
+	public function get_currency() {
+		return 'LKR';
+	}
+
+	public function get_total() {
+		return '1500.00';
+	}
+
 	public function get_status() {
 		return $this->status;
 	}
@@ -117,12 +125,24 @@ class WooCommerceTest extends TestCase {
 		$order->first = "Nimal\nhttp://evil.example/x " . str_repeat( 'a', 60 );
 		$values       = Quicksms_Woo::values( $order );
 
-		$this->assertSame( 'Rs 1,500.00', $values['order_total'] );
+		$this->assertSame( 'LKR 1,500.00', $values['order_total'] );
 		$this->assertSame( '42', $values['order_number'] );
+		$this->assertDoesNotMatchRegularExpression( '/[^\x20-\x7E]/', $values['order_total'], 'The total is plain ASCII, so the message stays a basic SMS.' );
 		$this->assertSame( 'Lanka Shop', $values['site_name'] );
 		$this->assertSame( 'Processing', $values['status'] );
 		$this->assertStringNotContainsString( "\n", $values['first_name'] );
 		$this->assertLessThanOrEqual( 30, mb_strlen( $values['first_name'] ) );
+	}
+
+	public function test_a_shop_can_change_or_add_values_with_the_filter() {
+		$order = $this->order();
+		$GLOBALS['quicksms_test']['filters']['quicksms_woo_values'] = function ( $values ) {
+			$values['my_word'] = 'hello';
+
+			return $values;
+		};
+
+		$this->assertSame( 'hello', Quicksms_Woo::values( $order )['my_word'] );
 	}
 
 	// ---- the settings ----
@@ -264,7 +284,7 @@ class WooCommerceTest extends TestCase {
 		Quicksms_Woo::send_queued( 42, 'admin', 'new', 1 );
 
 		$this->assertSame( '0711111111', $this->requests[0]['to'] );
-		$this->assertSame( 'New order #42 (Rs 1,500.00) from Nimal Perera.', $this->requests[0]['body'] );
+		$this->assertSame( 'New order #42 (LKR 1,500.00) from Nimal Perera.', $this->requests[0]['body'] );
 		$this->assertSame( 'wc-42-a-new', $this->requests[0]['client_reference'] );
 	}
 }

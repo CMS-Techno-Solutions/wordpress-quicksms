@@ -78,7 +78,7 @@ function get_option( $name, $default = false ) {
 }
 
 function apply_filters( $name, $value ) {
-	return isset( $GLOBALS['quicksms_test']['filters'][ $name ] ) ? call_user_func( $GLOBALS['quicksms_test']['filters'][ $name ], $value ) : $value;
+	return isset( $GLOBALS['quicksms_test']['filters'][ $name ] ) ? call_user_func_array( $GLOBALS['quicksms_test']['filters'][ $name ], array_slice( func_get_args(), 1 ) ) : $value;
 }
 
 function do_action( $name ) {
