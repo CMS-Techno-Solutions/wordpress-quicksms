@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Settings live in one option. A value can instead be fixed in wp-config.php with a constant, which is the safer place for
- * the key: QUICKSMS_API_KEY, QUICKSMS_SIGNING_SECRET, QUICKSMS_SENDER_ID, QUICKSMS_URL. A constant wins over the option.
+ * the key: QUICKSMS_API_KEY, QUICKSMS_SIGNING_SECRET, QUICKSMS_WEBHOOK_SECRET, QUICKSMS_SENDER_ID, QUICKSMS_URL. A constant wins over the option.
  */
 final class Quicksms_Settings {
 
@@ -22,6 +22,7 @@ final class Quicksms_Settings {
 		'signing_secret' => 'QUICKSMS_SIGNING_SECRET',
 		'sender_id'      => 'QUICKSMS_SENDER_ID',
 		'url'            => 'QUICKSMS_URL',
+		'webhook_secret' => 'QUICKSMS_WEBHOOK_SECRET',
 	);
 
 	/** Is this setting fixed in wp-config.php? */
@@ -32,7 +33,7 @@ final class Quicksms_Settings {
 	/**
 	 * Every setting, with the constants applied.
 	 *
-	 * @return array{url: string, key: string, signing_secret: string, sender_id: string}
+	 * @return array{url: string, key: string, signing_secret: string, webhook_secret: string, sender_id: string}
 	 */
 	public static function get() {
 		$saved    = get_option( self::OPTION, array() );
@@ -41,6 +42,7 @@ final class Quicksms_Settings {
 			'url'            => self::DEFAULT_URL,
 			'key'            => '',
 			'signing_secret' => '',
+			'webhook_secret' => '',
 			'sender_id'      => '',
 		);
 
@@ -68,7 +70,7 @@ final class Quicksms_Settings {
 		$clear = ! empty( $input['clear_secrets'] );
 		$new   = array();
 
-		foreach ( array( 'key', 'signing_secret' ) as $name ) {
+		foreach ( array( 'key', 'signing_secret', 'webhook_secret' ) as $name ) {
 			$typed        = isset( $input[ $name ] ) ? trim( sanitize_text_field( (string) $input[ $name ] ) ) : '';
 			$new[ $name ] = $clear ? '' : ( '' !== $typed ? $typed : ( isset( $old[ $name ] ) ? (string) $old[ $name ] : '' ) );
 		}

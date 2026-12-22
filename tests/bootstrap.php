@@ -31,6 +31,36 @@ class WP_Error {
 	}
 }
 
+class WP_REST_Request {
+	public $body;
+	public $headers;
+
+	public function __construct( $body = '', $headers = array() ) {
+		$this->body    = $body;
+		$this->headers = $headers;
+	}
+
+	public function get_body() {
+		return $this->body;
+	}
+
+	public function get_header( $name ) {
+		foreach ( $this->headers as $key => $value ) {
+			if ( strtolower( $key ) === strtolower( $name ) ) {
+				return $value;
+			}
+		}
+
+		return null;
+	}
+}
+
+function update_option( $name, $value, $autoload = null ) {
+	$GLOBALS['quicksms_test']['options'][ $name ] = $value;
+
+	return true;
+}
+
 $GLOBALS['quicksms_test'] = array(
 	'options'   => array(),
 	'actions'   => array(),
@@ -105,3 +135,6 @@ require_once dirname( __DIR__ ) . '/includes/functions.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-template.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-webhook.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-reports.php';
+require_once __DIR__ . '/fake-order.php';

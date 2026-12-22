@@ -171,12 +171,13 @@ final class Quicksms_Admin {
 					<?php
 					self::field( 'key', __( 'API key', 'quicksms' ), __( 'The key you made in the QuickSMS dashboard. It is shown there only once.', 'quicksms' ), true );
 					self::field( 'signing_secret', __( 'Signing secret', 'quicksms' ), __( 'Only for a key made with "Require signed requests". Leave empty otherwise.', 'quicksms' ), true );
+					self::field( 'webhook_secret', __( 'Delivery report secret', 'quicksms' ), __( 'Only to receive delivery reports (see below). The signing secret shown in QuickSMS under Developers, Delivery webhook.', 'quicksms' ), true );
 					self::field( 'sender_id', __( 'Sender ID', 'quicksms' ), __( 'The name people see the message come from. It must be approved in your QuickSMS account.', 'quicksms' ) );
 					self::field( 'url', __( 'QuickSMS address', 'quicksms' ), __( 'Leave as it is unless we told you otherwise.', 'quicksms' ) );
 					?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Remove saved keys', 'quicksms' ); ?></th>
-						<td><label><input type="checkbox" name="<?php echo esc_attr( Quicksms_Settings::OPTION ); ?>[clear_secrets]" value="1" /> <?php esc_html_e( 'Delete the saved API key and signing secret when I save', 'quicksms' ); ?></label></td>
+						<td><label><input type="checkbox" name="<?php echo esc_attr( Quicksms_Settings::OPTION ); ?>[clear_secrets]" value="1" /> <?php esc_html_e( 'Delete the saved API key and secrets when I save', 'quicksms' ); ?></label></td>
 					</tr>
 				</table>
 				<?php submit_button(); ?>
@@ -209,6 +210,27 @@ final class Quicksms_Admin {
 					<?php submit_button( __( 'Send the test message', 'quicksms' ), 'secondary', 'submit', false ); ?>
 				</form>
 			<?php endif; ?>
+
+			<hr />
+			<h2><?php esc_html_e( 'Delivery reports', 'quicksms' ); ?></h2>
+			<?php $last = get_option( Quicksms_Webhook::LAST_REPORT ); ?>
+			<p><?php esc_html_e( 'QuickSMS can tell this site when a message is delivered or fails. With WooCommerce, the result is written on the order.', 'quicksms' ); ?></p>
+			<ol>
+				<li><?php esc_html_e( 'In QuickSMS, open Developers, Delivery webhook, and paste this address. Our team approves a new address, usually within a working day. It needs a site with https.', 'quicksms' ); ?></li>
+				<li><?php esc_html_e( 'Copy the signing secret shown there into "Delivery report secret" above and save.', 'quicksms' ); ?></li>
+			</ol>
+			<p><input type="text" readonly class="large-text code" value="<?php echo esc_attr( Quicksms_Webhook::url() ); ?>" onfocus="this.select()" aria-label="<?php esc_attr_e( 'Delivery report address', 'quicksms' ); ?>" /></p>
+			<p class="description"><?php esc_html_e( 'An account has one delivery address. If another app already uses it, do not replace it; this site would then get that app\'s reports and the other app would stop getting its own.', 'quicksms' ); ?></p>
+			<p>
+				<?php
+				if ( is_array( $last ) && ! empty( $last['time'] ) ) {
+					/* translators: 1: how long ago, 2: the status. */
+					printf( esc_html__( 'Last report received: %1$s ago (%2$s).', 'quicksms' ), esc_html( human_time_diff( (int) $last['time'] ) ), esc_html( isset( $last['status'] ) ? $last['status'] : '' ) );
+				} else {
+					esc_html_e( 'No report received yet.', 'quicksms' );
+				}
+				?>
+			</p>
 
 			<?php
 			/**

@@ -9,7 +9,7 @@ class SettingsAndFunctionsTest extends TestCase {
 
 	public function test_the_defaults_point_at_quicksms_with_nothing_set() {
 		$this->assertSame(
-			array( 'url' => 'https://quicksms.lk', 'key' => '', 'signing_secret' => '', 'sender_id' => '' ),
+			array( 'url' => 'https://quicksms.lk', 'key' => '', 'signing_secret' => '', 'webhook_secret' => '', 'sender_id' => '' ),
 			Quicksms_Settings::get()
 		);
 		$this->assertFalse( quicksms_is_configured() );
