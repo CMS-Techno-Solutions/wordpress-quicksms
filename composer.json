@@ -1,0 +1,22 @@
+{
+    "name": "cmstechnosolutions/wordpress-quicksms",
+    "description": "Send SMS from WordPress through QuickSMS (quicksms.lk).",
+    "type": "wordpress-plugin",
+    "license": "MIT",
+    "homepage": "https://quicksms.lk",
+    "authors": [
+        { "name": "CMS Techno Solutions", "homepage": "https://cmstechnosolutions.com" }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6|^10.5|^11.5"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

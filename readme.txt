@@ -1,0 +1,34 @@
+=== QuickSMS ===
+Contributors: cmstechnosolutions
+Tags: sms, sri lanka, notifications, quicksms
+Requires at least: 6.0
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: MIT
+License URI: https://opensource.org/licenses/MIT
+
+Send SMS from WordPress through QuickSMS (quicksms.lk).
+
+== Description ==
+
+QuickSMS is an SMS gateway for Sri Lanka. This plugin connects WordPress to your QuickSMS account.
+
+* A settings page for your API key, signing secret and sender ID
+* A balance check and a test message
+* `quicksms_send()` so other plugins and themes can send an SMS with one line
+* Signed requests, and a reference on every send so a repeated try never sends or charges twice
+
+You need a QuickSMS account, an API key and an approved sender ID: https://quicksms.lk
+
+== Installation ==
+
+1. Upload the plugin and activate it.
+2. Open Settings > QuickSMS and enter your API key, signing secret (if your key requires signed requests) and sender ID.
+3. Press "Check the balance". If it shows your balance, the key works.
+
+To keep the key out of the database, add this to wp-config.php instead: `define( 'QUICKSMS_API_KEY', '...' );` (and `QUICKSMS_SIGNING_SECRET`, `QUICKSMS_SENDER_ID`).
+
+== Changelog ==
+
+= 0.1.0 =
+First release.
