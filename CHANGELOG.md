@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0
+
+- Delivery reports: a signed receiver at `/wp-json/quicksms/v1/delivery`. Only a report with a valid signature under 5 minutes old is accepted; with no secret saved, none is.
+- With WooCommerce, the result ("delivered" or "NOT delivered" with the error code) is written on the order, once per message, for customer messages and your new-order alerts.
+- New setting "Delivery report secret" (or `QUICKSMS_WEBHOOK_SECRET`), the address to give QuickSMS, and "Last report received" on the settings page.
+- Actions `quicksms_delivery_report` and `quicksms_woo_delivery_report` for other code.
+
 ## v0.2.0
 
 - WooCommerce order messages: a text to the customer when an order reaches a status you turn on (processing, on hold, completed, cancelled, refunded, payment failed), with your own wording and placeholders, and an optional alert to you for each new order.

@@ -5,6 +5,7 @@ Send SMS from WordPress through [QuickSMS](https://quicksms.lk), the SMS gateway
 - A settings page for the API key, signing secret and sender ID, with a balance check and a test message
 - `quicksms_send()` so other plugins and themes can send an SMS with one line
 - WooCommerce order messages: text the customer when an order reaches a status you choose, and optionally text yourself for each new order
+- Delivery reports: QuickSMS tells your site when a message is delivered or fails, and with WooCommerce the result is written on the order
 - Signed requests for keys that "require signed requests"
 - A reference on every send: a repeated try never sends or charges twice
 
@@ -41,6 +42,22 @@ With WooCommerce active, **Settings > QuickSMS** has a "WooCommerce order messag
 - Works with WooCommerce's high-performance order storage.
 
 Send these messages only to people who have given you their number for order updates; that is your responsibility as the shop.
+
+## Delivery reports
+
+QuickSMS can call your site when a message is delivered or fails.
+
+1. In QuickSMS open **Developers > Delivery webhook** and paste the address shown under **Settings > QuickSMS > Delivery reports** (it looks like `https://your-shop.lk/wp-json/quicksms/v1/delivery`). Our team approves a new address, usually within a working day.
+2. Copy the signing secret shown there into **Delivery report secret** on the same settings page and save. (Or set `QUICKSMS_WEBHOOK_SECRET` in `wp-config.php`.)
+3. Send a message. The settings page shows "Last report received" once one arrives.
+
+Things to know:
+
+- **https only.** QuickSMS calls only `https` addresses on port 443 that point to a public server, so a site on your own computer cannot receive reports.
+- **One address per account.** A QuickSMS account has one delivery address. If another app already uses it, do not replace it.
+- **Signed.** Every report carries `X-Webhook-Signature: t=<time>,v1=<HMAC-SHA256 of "<time>.<body>">`. The plugin accepts a report only with a valid signature that is under 5 minutes old, and with no secret saved it accepts nothing. The older `X-Signature` header has no time in it, so it is not used.
+- **WooCommerce:** the order gets a note, "the message to 94771234567 was delivered" or "was NOT delivered (error code)", once per message. Reports for messages sent by other code are ignored by WooCommerce but still reach you (below).
+- **For developers:** `add_action( 'quicksms_delivery_report', function ( $report ) { ... } );` runs for every signed report. `$report` has `id`, `to`, `status` (`delivered` or `failed`), `error_code`, `client_reference` and `delivered_at`. The `reference` you gave to `quicksms_send()` comes back as `client_reference`. For orders there is also `quicksms_woo_delivery_report( $order, $report, $kind, $status )`.
 
 ## Send a message from code
 
