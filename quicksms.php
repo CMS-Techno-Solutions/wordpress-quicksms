@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       QuickSMS
- * Plugin URI:        https://github.com/cmstechnosolutions/wordpress-quicksms
+ * Plugin URI:        https://github.com/CMS-Techno-Solutions/wordpress-quicksms
  * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): signed requests, a test-send page and a simple function other plugins and themes can call.
  * Version:           0.1.0
  * Requires at least: 6.0

@@ -9,7 +9,7 @@ Send SMS from WordPress through [QuickSMS](https://quicksms.lk), the SMS gateway
 
 ## Install
 
-1. Download the latest `quicksms-x.y.z.zip` from the [releases](https://github.com/cmstechnosolutions/wordpress-quicksms/releases).
+1. Download the latest `quicksms-x.y.z.zip` from the [releases](https://github.com/CMS-Techno-Solutions/wordpress-quicksms/releases).
 2. In WordPress: **Plugins > Add New > Upload Plugin**, choose the zip, install and activate.
 3. Open **Settings > QuickSMS**, enter the API key, the signing secret (only if the key requires signed requests) and the sender ID, and save.
 4. Press **Check the balance**. If it shows your balance, the key works. Then send yourself a test message.
