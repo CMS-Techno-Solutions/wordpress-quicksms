@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0
+
+- WPForms (Lite and Pro) confirmations, next to Contact Form 7. Fields are written `[field-3]` for field number 3.
+- Form settings are now kept per form plugin, so a Contact Form 7 form and a WPForms form with the same number never mix. Settings saved by v0.4.0 are still read.
+- Delivery reports update the recent form messages list for every form plugin.
+
 ## v0.4.0
 
 - Contact Form 7 confirmations: text the visitor at the number they typed, with your own wording and `[field]` values. Turn it on per form, choose the phone field, write the text.

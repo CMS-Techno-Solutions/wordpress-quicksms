@@ -5,7 +5,7 @@ Send SMS from WordPress through [QuickSMS](https://quicksms.lk), the SMS gateway
 - A settings page for the API key, signing secret and sender ID, with a balance check and a test message
 - `quicksms_send()` so other plugins and themes can send an SMS with one line
 - WooCommerce order messages: text the customer when an order reaches a status you choose, and optionally text yourself for each new order
-- Contact Form 7 confirmations: text the visitor when they send a form
+- Form confirmations: text the visitor when they send a Contact Form 7 or WPForms form
 - Delivery reports: QuickSMS tells your site when a message is delivered or fails, and with WooCommerce the result is written on the order
 - Signed requests for keys that "require signed requests"
 - A reference on every send: a repeated try never sends or charges twice
@@ -44,17 +44,19 @@ With WooCommerce active, **Settings > QuickSMS** has a "WooCommerce order messag
 
 Send these messages only to people who have given you their number for order updates; that is your responsibility as the shop.
 
-## Contact Form 7 confirmations
+## Form confirmations (Contact Form 7 and WPForms)
 
-With Contact Form 7 active, **Settings > QuickSMS** has a "Form messages" section listing your forms. For each form you want to use:
+With Contact Form 7 or WPForms (Lite or Pro) active, **Settings > QuickSMS** has a "Form messages" section listing the forms of each plugin. For each form you want to use:
 
 1. Tick **Text the visitor a confirmation**.
 2. Choose the **phone field** (the form's `tel` and `text` fields are listed).
-3. Write the text. `[your-name]` is replaced with what the visitor typed in that field, like in Contact Form 7's own emails. `{site_name}` and `{form_title}` also work. The starting text needs no fields.
+3. Write the text. `{site_name}` and `{form_title}` always work, and the starting text needs no fields. To use what the visitor typed:
+   - **Contact Form 7:** `[your-name]`, the tag name, like in Contact Form 7's own emails.
+   - **WPForms:** `[field-1]`, where 1 is the field's number. The dropdown lists each form's fields with their numbers, for example `Phone [field-2] (phone)`.
 
 Nothing is sent until you turn a form on. Notes:
 
-- **After the email:** the text is sent after Contact Form 7 reports its mail as sent, which is after its spam checks (Akismet, reCAPTCHA). If the form's email fails, no text is sent either.
+- **After the form is accepted:** the text is sent after the form plugin accepts the submission, which is after its spam checks (Akismet, reCAPTCHA, honeypot). With Contact Form 7 that means after its mail is sent, so if the form's email fails, no text is sent either.
 - **Background:** it is sent after the visitor's page finishes, and retried up to 3 times if QuickSMS is busy.
 - **Abuse limits:** a public form that sends SMS can be misused, so there is one message per number and form every 10 minutes, and at most 30 form messages an hour on the whole site (change with the `quicksms_form_hourly_limit` filter). Links typed into a field are removed from the text, and each field value is cut to 40 characters.
 - **Recent form messages:** the settings page lists the last 20, with the number shown only as its last 3 digits, and updates each line when a delivery report arrives.

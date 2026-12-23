@@ -179,4 +179,6 @@ require_once dirname( __DIR__ ) . '/includes/class-quicksms-webhook.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-reports.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-forms-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-forms.php';
+require_once dirname( __DIR__ ) . '/includes/forms/class-quicksms-forms-cf7.php';
+require_once dirname( __DIR__ ) . '/includes/forms/class-quicksms-forms-wpforms.php';
 require_once __DIR__ . '/fake-order.php';

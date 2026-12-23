@@ -1,6 +1,6 @@
 <?php
 /**
- * Text messages for Contact Form 7 submissions.
+ * Text messages for form submissions, whichever form plugin the site uses.
  *
  * @package QuickSMS
  */
@@ -9,13 +9,18 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * When a visitor sends a form the owner turned on, text the visitor a confirmation at the phone number they typed.
+ * A form plugin is a "provider" (a small class in includes/forms/) that tells this class about each submission and lists
+ * its forms for the settings page.
  *
  * A public form that sends SMS can be abused to spend credits or to text strangers, so it has limits: one message per number
  * and form every 10 minutes, and a cap on all form messages per hour (30, change it with the `quicksms_form_hourly_limit`
- * filter). Links typed into a field are removed from the text. Contact Form 7 only reports a mail as sent after its spam
- * checks (Akismet, reCAPTCHA) have passed, and this runs only then.
+ * filter). Links typed into a field are removed from the text. The form plugins only report a submission as done after
+ * their own spam checks (Akismet, reCAPTCHA, honeypot) have passed, and this runs only then.
  */
 final class Quicksms_Forms {
+
+	/** @var string[] The form plugins found on this site, as class names (see includes/forms/). */
+	private static $providers = array();
 
 	/** The background job's hook. */
 	const HOOK = 'quicksms_form_send';
@@ -32,40 +37,57 @@ final class Quicksms_Forms {
 	/** How many recent messages the settings page remembers. */
 	const LOG_SIZE = 20;
 
-	public static function init() {
-		add_action( 'wpcf7_mail_sent', array( __CLASS__, 'mail_sent' ) );
+	/**
+	 * Starts the given form plugin providers.
+	 *
+	 * @param string[] $providers Provider class names.
+	 */
+	public static function init( array $providers ) {
+		self::$providers = $providers;
+
+		foreach ( $providers as $provider ) {
+			$provider::init();
+		}
+
 		add_action( self::HOOK, array( __CLASS__, 'send_queued' ), 10, 5 );
 		add_action( 'quicksms_delivery_report', array( __CLASS__, 'on_report' ) );
 	}
 
+	/** @return string[] The provider class names. */
+	public static function providers() {
+		return self::$providers;
+	}
+
 	/**
-	 * A form was sent and its mail went out.
+	 * A form was sent (and the form plugin's own checks passed). Called by a provider.
 	 *
-	 * @param WPCF7_ContactForm $form The form.
+	 * @param string $slug    The provider (cf7, wpf).
+	 * @param int    $form_id The form.
+	 * @param string $title   The form's title.
+	 * @param array  $posted  What the visitor typed, by field key.
 	 */
-	public static function mail_sent( $form ) {
-		if ( ! quicksms_is_configured() || ! class_exists( 'WPCF7_Submission' ) ) {
+	public static function handle( $slug, $form_id, $title, array $posted ) {
+		if ( ! quicksms_is_configured() ) {
 			return;
 		}
 
-		$settings = Quicksms_Forms_Settings::get( $form->id() );
+		$key      = Quicksms_Forms_Settings::key( $slug, $form_id );
+		$settings = Quicksms_Forms_Settings::get( $key );
 
 		if ( ! $settings['enabled'] || '' === $settings['field'] ) {
 			return;
 		}
 
-		$submission = WPCF7_Submission::get_instance();
-		$posted     = $submission ? $submission->get_posted_data() : array();
-		$phone      = self::phone( isset( $posted[ $settings['field'] ] ) ? $posted[ $settings['field'] ] : '' );
+		$phone = self::phone( isset( $posted[ $settings['field'] ] ) ? $posted[ $settings['field'] ] : '' );
 
-		if ( '' === $phone || ! self::allowed( (int) $form->id(), $phone ) ) {
+		if ( '' === $phone || ! self::allowed( $key, $phone ) ) {
 			return;
 		}
 
-		$text = self::render( $settings['template'], $posted, $form->title() );
-		$ref  = 'cf7-' . (int) $form->id() . '-' . bin2hex( random_bytes( 6 ) );
+		$text = self::render( $settings['template'], $posted, $title );
+		$ref  = $slug . '-' . (int) $form_id . '-' . bin2hex( random_bytes( 6 ) );
 
-		self::queue( (int) $form->id(), $phone, $text, $ref, 1, 0 );
+		self::queue( $key, $phone, $text, $ref, 1, 0 );
 	}
 
 	/**
@@ -123,11 +145,11 @@ final class Quicksms_Forms {
 	/**
 	 * The limits. Counts the message when it passes.
 	 *
-	 * @param int    $form_id The form.
-	 * @param string $phone   The number.
+	 * @param string $form_key The form (cf7:7).
+	 * @param string $phone    The number.
 	 */
-	private static function allowed( $form_id, $phone ) {
-		$key = 'quicksms_form_' . md5( $form_id . '|' . preg_replace( '/\D/', '', $phone ) );
+	private static function allowed( $form_key, $phone ) {
+		$key = 'quicksms_form_' . md5( $form_key . '|' . preg_replace( '/\D/', '', $phone ) );
 
 		if ( get_transient( $key ) ) {
 			return false;
@@ -149,15 +171,15 @@ final class Quicksms_Forms {
 	/**
 	 * Runs the send later, outside the visitor's page.
 	 *
-	 * @param int    $form_id The form.
-	 * @param string $phone   The number.
-	 * @param string $text    The finished message.
-	 * @param string $ref     The reference (the same on every try, so a retry can never send twice).
-	 * @param int    $attempt Which try this is.
-	 * @param int    $delay   Seconds to wait.
+	 * @param string $form_key The form (cf7:7).
+	 * @param string $phone    The number.
+	 * @param string $text     The finished message.
+	 * @param string $ref      The reference (the same on every try, so a retry can never send twice).
+	 * @param int    $attempt  Which try this is.
+	 * @param int    $delay    Seconds to wait.
 	 */
-	public static function queue( $form_id, $phone, $text, $ref, $attempt, $delay ) {
-		$args = array( (int) $form_id, (string) $phone, (string) $text, (string) $ref, (int) $attempt );
+	public static function queue( $form_key, $phone, $text, $ref, $attempt, $delay ) {
+		$args = array( (string) $form_key, (string) $phone, (string) $text, (string) $ref, (int) $attempt );
 		$when = time() + (int) $delay;
 
 		if ( function_exists( 'as_schedule_single_action' ) ) {
@@ -170,30 +192,32 @@ final class Quicksms_Forms {
 	/**
 	 * The background job.
 	 *
-	 * @param int    $form_id The form.
-	 * @param string $phone   The number.
-	 * @param string $text    The message.
-	 * @param string $ref     The reference.
-	 * @param int    $attempt Which try this is.
+	 * @param string|int $form_key The form (cf7:7; a plain number is a Contact Form 7 job queued by version 0.4).
+	 * @param string     $phone    The number.
+	 * @param string     $text     The message.
+	 * @param string     $ref      The reference.
+	 * @param int        $attempt  Which try this is.
 	 */
-	public static function send_queued( $form_id, $phone, $text, $ref, $attempt = 1 ) {
+	public static function send_queued( $form_key, $phone, $text, $ref, $attempt = 1 ) {
+		$form_key = is_numeric( $form_key ) ? 'cf7:' . (int) $form_key : (string) $form_key;
+
 		$result = quicksms_send( $phone, $text, array( 'reference' => $ref ) );
 
 		if ( is_wp_error( $result ) ) {
 			$data = $result->get_error_data();
 
 			if ( is_array( $data ) && ! empty( $data['temporary'] ) && $attempt < self::MAX_TRIES ) {
-				self::queue( $form_id, $phone, $text, $ref, $attempt + 1, 120 * $attempt );
+				self::queue( $form_key, $phone, $text, $ref, $attempt + 1, 120 * $attempt );
 
 				return;
 			}
 
-			self::log( $ref, $form_id, $phone, 'not sent', $result->get_error_code() );
+			self::log( $ref, $form_key, $phone, 'not sent', $result->get_error_code() );
 
 			return;
 		}
 
-		self::log( $ref, $form_id, $phone, 'sent', '' );
+		self::log( $ref, $form_key, $phone, 'sent', '' );
 	}
 
 	/**
@@ -202,7 +226,7 @@ final class Quicksms_Forms {
 	 * @param array $report The report.
 	 */
 	public static function on_report( $report ) {
-		if ( ! is_array( $report ) || 0 !== strpos( $report['client_reference'], 'cf7-' ) || ! in_array( $report['status'], array( 'delivered', 'failed' ), true ) ) {
+		if ( ! is_array( $report ) || ! preg_match( '/^[a-z0-9]{2,10}-\d+-[a-f0-9]{12}$/', $report['client_reference'] ) || ! in_array( $report['status'], array( 'delivered', 'failed' ), true ) ) {
 			return;
 		}
 
@@ -223,13 +247,13 @@ final class Quicksms_Forms {
 	/**
 	 * Adds a line to the recent list, newest first. The number is kept only as its last 3 digits.
 	 *
-	 * @param string $ref     The reference.
-	 * @param int    $form_id The form.
-	 * @param string $phone   The number.
-	 * @param string $status  sent or not sent.
-	 * @param string $code    QuickSMS's error code, if any.
+	 * @param string $ref      The reference.
+	 * @param string $form_key The form (cf7:7).
+	 * @param string $phone    The number.
+	 * @param string $status   sent or not sent.
+	 * @param string $code     QuickSMS's error code, if any.
 	 */
-	private static function log( $ref, $form_id, $phone, $status, $code ) {
+	private static function log( $ref, $form_key, $phone, $status, $code ) {
 		$log = get_option( self::LOG, array() );
 		$log = is_array( $log ) ? $log : array();
 
@@ -238,7 +262,7 @@ final class Quicksms_Forms {
 			array(
 				'ref'    => $ref,
 				'time'   => time(),
-				'form'   => (int) $form_id,
+				'form'   => (string) $form_key,
 				'phone'  => '***' . substr( preg_replace( '/\D/', '', $phone ), -3 ),
 				'status' => $status,
 				'code'   => $code,

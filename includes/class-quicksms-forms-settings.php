@@ -20,12 +20,29 @@ final class Quicksms_Forms_Settings {
 	const DEFAULT_TEMPLATE = 'Thanks for contacting {site_name}. We received your message and will get back to you soon.';
 
 	/**
-	 * @param int $form_id The Contact Form 7 form.
+	 * The settings key of a form: the form plugin and the form's number, like cf7:7 or wpf:12.
+	 *
+	 * @param string $slug    The provider.
+	 * @param int    $form_id The form.
+	 */
+	public static function key( $slug, $form_id ) {
+		return $slug . ':' . (int) $form_id;
+	}
+
+	/**
+	 * @param string $key The form's key (see key()).
 	 * @return array{enabled: bool, field: string, template: string}
 	 */
-	public static function get( $form_id ) {
+	public static function get( $key ) {
 		$all = get_option( self::OPTION, array() );
-		$row = is_array( $all ) && isset( $all[ (int) $form_id ] ) && is_array( $all[ (int) $form_id ] ) ? $all[ (int) $form_id ] : array();
+		$all = is_array( $all ) ? $all : array();
+		$row = isset( $all[ $key ] ) && is_array( $all[ $key ] ) ? $all[ $key ] : array();
+
+		// Version 0.4 saved Contact Form 7 forms under the plain form number.
+		if ( array() === $row && 0 === strpos( $key, 'cf7:' ) ) {
+			$old = (int) substr( $key, 4 );
+			$row = isset( $all[ $old ] ) && is_array( $all[ $old ] ) ? $all[ $old ] : array();
+		}
 
 		return array(
 			'enabled'  => ! empty( $row['enabled'] ),
@@ -37,24 +54,24 @@ final class Quicksms_Forms_Settings {
 	/**
 	 * Cleans what the form sent.
 	 *
-	 * @param mixed $input The posted values, by form id.
+	 * @param mixed $input The posted values, by form key.
 	 * @return array What to save.
 	 */
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$new   = array();
 
-		foreach ( $input as $form_id => $row ) {
-			if ( ! is_array( $row ) || (int) $form_id <= 0 ) {
+		foreach ( $input as $key => $row ) {
+			if ( ! is_array( $row ) || ! preg_match( '/^[a-z0-9]{2,10}:[1-9]\d*$/', (string) $key ) ) {
 				continue;
 			}
 
 			$field    = isset( $row['field'] ) ? trim( sanitize_text_field( (string) $row['field'] ) ) : '';
 			$template = isset( $row['template'] ) ? trim( sanitize_textarea_field( (string) $row['template'] ) ) : '';
 
-			$new[ (int) $form_id ] = array(
+			$new[ $key ] = array(
 				'enabled'  => ! empty( $row['enabled'] ),
-				// A form field name: letters, digits, dash and underscore.
+				// A form field key: letters, digits, dash and underscore.
 				'field'    => preg_match( '/^[A-Za-z0-9_-]{1,60}$/', $field ) ? $field : '',
 				'template' => '' === $template ? self::DEFAULT_TEMPLATE : mb_substr( $template, 0, self::MAX_TEMPLATE ),
 			);
