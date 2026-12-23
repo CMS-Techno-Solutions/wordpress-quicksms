@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ready for WordPress.org: an "External services" section in `readme.txt`, errors from QuickSMS are cleaned before they are shown, and the settings actions check their nonce in the form the WordPress.org checker expects.
+
 ## v0.6.0
 
 - Sinhala (`si_LK`) and Tamil (`ta_LK`, `ta_IN`) for the settings screen, order notes and messages. The plugin follows the site language.

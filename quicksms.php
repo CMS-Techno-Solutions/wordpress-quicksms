@@ -25,6 +25,7 @@ define( 'QUICKSMS_FILE', __FILE__ );
 add_action(
 	'init',
 	static function () {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- the Sinhala and Tamil files in /languages are not on translate.wordpress.org yet, so they are loaded from here.
 		load_plugin_textdomain( 'quicksms', false, dirname( plugin_basename( QUICKSMS_FILE ) ) . '/languages' );
 	}
 );

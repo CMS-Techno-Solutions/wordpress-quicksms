@@ -25,6 +25,20 @@ QuickSMS is an SMS gateway for Sri Lanka. This plugin connects WordPress to your
 
 You need a QuickSMS account, an API key and an approved sender ID: https://quicksms.lk
 
+== External services ==
+
+This plugin sends your messages through QuickSMS (https://quicksms.lk), an SMS gateway for Sri Lanka run by CMS Techno Solutions. Without a QuickSMS account it does nothing.
+
+What is sent, and when:
+
+* When a message is sent (an order status changes, a visitor submits a form you enabled, a test message, or your own code calls `quicksms_send()`): the phone number, the message text, the sender ID, a reference that stops a repeated try from sending twice, and your API key (and a signature made from your signing secret, if you set one).
+* When you press "Check the balance" or "Check the connection": your API key only.
+* QuickSMS sends delivery reports back to your site at `/wp-json/quicksms/v1/delivery` if you set up a delivery report address in your QuickSMS dashboard. That is QuickSMS calling your site; the plugin sends nothing for it.
+
+Nothing is sent from visitors' browsers, and nothing is sent until one of the actions above happens.
+
+QuickSMS privacy policy: https://quicksms.lk/privacy
+
 == Installation ==
 
 1. Upload the plugin and activate it.

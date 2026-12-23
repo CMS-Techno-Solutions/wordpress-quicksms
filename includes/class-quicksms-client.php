@@ -201,7 +201,8 @@ class Quicksms_Client {
 		$decoded = is_array( $decoded ) ? $decoded : array();
 
 		if ( $status < 200 || $status >= 300 ) {
-			throw self::error_from( $status, $decoded );
+			// The message is plain text (error_from() strips tags and cuts it short) and every place that shows it escapes it.
+			throw self::error_from( $status, $decoded ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 		}
 
 		return $decoded;
@@ -229,7 +230,10 @@ class Quicksms_Client {
 			}
 		}
 
-		return new Quicksms_Exception( $code, is_string( $message ) && '' !== $message ? $message : 'HTTP ' . $status . ' from QuickSMS.', $status );
+		// What QuickSMS said comes from outside: keep it as short plain text.
+		$message = is_string( $message ) ? substr( sanitize_text_field( $message ), 0, 300 ) : '';
+
+		return new Quicksms_Exception( $code, '' !== $message ? $message : 'HTTP ' . $status . ' from QuickSMS.', $status );
 	}
 
 	private function pause() {

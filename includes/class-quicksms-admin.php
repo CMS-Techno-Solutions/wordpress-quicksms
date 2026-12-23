@@ -50,7 +50,8 @@ final class Quicksms_Admin {
 
 	/** Sends the test message from the settings page. */
 	public static function test_send() {
-		self::guard( 'quicksms_test_send' );
+		self::guard();
+		check_admin_referer( 'quicksms_test_send' );
 
 		$to      = isset( $_POST['quicksms_test_to'] ) ? sanitize_text_field( wp_unslash( $_POST['quicksms_test_to'] ) ) : '';
 		$message = isset( $_POST['quicksms_test_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['quicksms_test_message'] ) ) : '';
@@ -72,7 +73,8 @@ final class Quicksms_Admin {
 
 	/** Reads the balance, to show the key works. */
 	public static function check_balance() {
-		self::guard( 'quicksms_check_balance' );
+		self::guard();
+		check_admin_referer( 'quicksms_check_balance' );
 
 		$balance = quicksms_balance();
 
@@ -85,17 +87,11 @@ final class Quicksms_Admin {
 		self::back( 'success', sprintf( __( 'The key works. Balance: %1$s credits (Rs %2$s).', 'quicksms' ), number_format_i18n( $balance ), number_format_i18n( $balance / 100, 2 ) ) );
 	}
 
-	/**
-	 * Stops anyone who may not manage options, or who came without the form's nonce.
-	 *
-	 * @param string $action The nonce action.
-	 */
-	private static function guard( $action ) {
+	/** Stops anyone who may not manage options. Each action then checks its own form's nonce with check_admin_referer(). */
+	private static function guard() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'quicksms' ), '', array( 'response' => 403 ) );
 		}
-
-		check_admin_referer( $action );
 	}
 
 	/**
