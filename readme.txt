@@ -4,7 +4,7 @@ Tags: sms, sri lanka, notifications, quicksms
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -50,6 +50,9 @@ QuickSMS privacy policy: https://quicksms.lk/privacy
 To keep the key out of the database, add this to wp-config.php instead: `define( 'QUICKSMS_API_KEY', '...' );` (and `QUICKSMS_SIGNING_SECRET`, `QUICKSMS_SENDER_ID`).
 
 == Changelog ==
+
+= 0.6.1 =
+Ready for WordPress.org: an External services section with links to the QuickSMS terms and privacy policy, cleaner error text, and nonce checks the WordPress.org checker recognises.
 
 = 0.6.0 =
 Sinhala and Tamil.

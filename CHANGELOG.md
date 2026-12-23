@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## v0.6.1
 
-- Ready for WordPress.org: an "External services" section in `readme.txt`, errors from QuickSMS are cleaned before they are shown, and the settings actions check their nonce in the form the WordPress.org checker expects.
+- Ready for WordPress.org: an "External services" section in `readme.txt` (with links to the QuickSMS terms and privacy policy), errors from QuickSMS are cleaned before they are shown, and the settings actions check their nonce in the form the WordPress.org checker expects.
 
 ## v0.6.0
 
