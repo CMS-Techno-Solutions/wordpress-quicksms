@@ -95,7 +95,7 @@ final class Quicksms_Woo {
 
 		if ( 'admin' === $kind ) {
 			$phone    = $settings['admin_phone'];
-			$template = Quicksms_Woo_Settings::ADMIN_TEMPLATE;
+			$template = Quicksms_Woo_Settings::admin_template();
 			$enabled  = $settings['admin_enabled'] && '' !== $phone;
 		} else {
 			$phone    = (string) $order->get_billing_phone();

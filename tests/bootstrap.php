@@ -109,7 +109,7 @@ $GLOBALS['quicksms_test'] = array(
 	'orders'    => array(),
 );
 
-function __( $text ) {
+function __( $text, $domain = '' ) {
 	return $text;
 }
 

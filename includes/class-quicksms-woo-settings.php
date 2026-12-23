@@ -26,36 +26,44 @@ final class Quicksms_Woo_Settings {
 	 * @return array<string, array{label: string, template: string}>
 	 */
 	public static function statuses() {
+		/* translators: The starting texts of the text messages to customers. Keep the words in {curly braces} as they are. */
 		return array(
 			'processing' => array(
 				'label'    => __( 'Order received (processing)', 'quicksms' ),
-				'template' => 'Hi {first_name}, we received your order #{order_number} ({order_total}). Thank you! - {site_name}',
+				'template' => __( 'Hi {first_name}, we received your order #{order_number} ({order_total}). Thank you! - {site_name}', 'quicksms' ),
 			),
 			'on-hold'    => array(
 				'label'    => __( 'On hold (waiting for payment)', 'quicksms' ),
-				'template' => 'Hi {first_name}, your order #{order_number} is on hold until we receive your payment. - {site_name}',
+				'template' => __( 'Hi {first_name}, your order #{order_number} is on hold until we receive your payment. - {site_name}', 'quicksms' ),
 			),
 			'completed'  => array(
 				'label'    => __( 'Completed', 'quicksms' ),
-				'template' => 'Hi {first_name}, your order #{order_number} is complete. Thank you for shopping with {site_name}.',
+				'template' => __( 'Hi {first_name}, your order #{order_number} is complete. Thank you for shopping with {site_name}.', 'quicksms' ),
 			),
 			'cancelled'  => array(
 				'label'    => __( 'Cancelled', 'quicksms' ),
-				'template' => 'Hi {first_name}, your order #{order_number} was cancelled. - {site_name}',
+				'template' => __( 'Hi {first_name}, your order #{order_number} was cancelled. - {site_name}', 'quicksms' ),
 			),
 			'refunded'   => array(
 				'label'    => __( 'Refunded', 'quicksms' ),
-				'template' => 'Hi {first_name}, your order #{order_number} was refunded. - {site_name}',
+				'template' => __( 'Hi {first_name}, your order #{order_number} was refunded. - {site_name}', 'quicksms' ),
 			),
 			'failed'     => array(
 				'label'    => __( 'Payment failed', 'quicksms' ),
-				'template' => 'Hi {first_name}, the payment for order #{order_number} did not go through. Please try again. - {site_name}',
+				'template' => __( 'Hi {first_name}, the payment for order #{order_number} did not go through. Please try again. - {site_name}', 'quicksms' ),
 			),
 		);
 	}
 
-	/** What the shop owner gets for a new order. */
-	const ADMIN_TEMPLATE = 'New order #{order_number} ({order_total}) from {first_name} {last_name}.';
+	/**
+	 * What the shop owner gets for a new order.
+	 *
+	 * @return string
+	 */
+	public static function admin_template() {
+		/* translators: A text message to the shop owner. Keep the words in {curly braces} as they are. */
+		return __( 'New order #{order_number} ({order_total}) from {first_name} {last_name}.', 'quicksms' );
+	}
 
 	/**
 	 * The saved settings with the defaults filled in.

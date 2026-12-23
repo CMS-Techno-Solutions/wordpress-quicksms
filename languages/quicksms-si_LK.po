@@ -1,0 +1,377 @@
+# Sinhala translation of QuickSMS.
+msgid ""
+msgstr ""
+"Project-Id-Version: QuickSMS\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: si_LK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: quicksms\n"
+
+
+#. translators: %s: how long ago, like "5 minutes".
+#: includes/class-quicksms-forms-admin.php:116
+#, php-format
+msgid "%s ago"
+msgstr "%s කට පෙර"
+
+#: includes/class-quicksms-forms-admin.php:72
+msgid "(choose)"
+msgstr "(තෝරන්න)"
+
+#: includes/forms/class-quicksms-forms-wpforms.php:73
+msgid "(no label)"
+msgstr "(ලේබලයක් නැත)"
+
+#: includes/class-quicksms-admin.php:172
+msgid "API key"
+msgstr "API යතුර"
+
+#: includes/class-quicksms-forms-admin.php:42 includes/class-quicksms-woo-admin.php:43
+msgid "Add your API key and sender ID above first. Nothing is sent until they are saved."
+msgstr "පළමුව ඉහත ඔබේ API යතුර සහ යවන්නාගේ ID එක ඇතුළත් කරන්න. ඒවා සුරකින තෙක් කිසිවක් නොයැවේ."
+
+#: includes/class-quicksms-admin.php:223
+msgid "An account has one delivery address. If another app already uses it, do not replace it; this site would then get that app's reports and the other app would stop getting its own."
+msgstr "එක් ගිණුමකට ඇත්තේ බෙදාහැරීමේ වාර්තා ලිපිනයක් පමණි. වෙනත් යෙදුමක් දැනටමත් එය භාවිතා කරන්නේ නම් එය ප්‍රතිස්ථාපනය නොකරන්න; එවිට මෙම අඩවියට එම යෙදුමේ වාර්තා ලැබෙන අතර අනෙක් යෙදුමට තමන්ගේම වාර්තා ලැබීම නතර වේ."
+
+#: includes/class-quicksms-woo-settings.php:44
+msgid "Cancelled"
+msgstr "අවලංගු කළා"
+
+#: includes/class-quicksms-admin.php:192
+msgid "Check the balance"
+msgstr "ශේෂය පරීක්ෂා කරන්න"
+
+#: includes/class-quicksms-admin.php:188
+msgid "Check the connection"
+msgstr "සම්බන්ධතාව පරීක්ෂා කරන්න"
+
+#: includes/class-quicksms-woo-settings.php:40
+msgid "Completed"
+msgstr "සම්පූර්ණයි"
+
+#: includes/class-quicksms-admin.php:220
+msgid "Copy the signing secret shown there into \"Delivery report secret\" above and save."
+msgstr "එහි පෙන්වන අත්සන් රහස (signing secret) ඉහත \"බෙදාහැරීමේ වාර්තා රහස\" ක්ෂේත්‍රයට පිටපත් කර සුරකින්න."
+
+#. translators: 1: QuickSMS's explanation, 2: its error code.
+#: includes/class-quicksms-admin.php:81
+#, php-format
+msgid "Could not read the balance: %1$s (%2$s)"
+msgstr "ශේෂය කියවිය නොහැකි විය: %1$s (%2$s)"
+
+#: includes/class-quicksms-admin.php:180
+msgid "Delete the saved API key and secrets when I save"
+msgstr "සුරකින විට සුරැකි API යතුර සහ රහස් මකන්න"
+
+#: includes/class-quicksms-admin.php:222
+msgid "Delivery report address"
+msgstr "බෙදාහැරීමේ වාර්තා ලිපිනය"
+
+#: includes/class-quicksms-admin.php:174
+msgid "Delivery report secret"
+msgstr "බෙදාහැරීමේ වාර්තා රහස"
+
+#: includes/class-quicksms-admin.php:215
+msgid "Delivery reports"
+msgstr "බෙදාහැරීමේ වාර්තා"
+
+#: includes/class-quicksms-admin.php:59
+msgid "Enter a phone number and a message."
+msgstr "දුරකථන අංකයක් සහ පණිවිඩයක් ඇතුළත් කරන්න."
+
+#: includes/class-quicksms-admin.php:243
+msgid "For developers"
+msgstr "සංවර්ධකයන් සඳහා"
+
+#: includes/class-quicksms-forms-admin.php:106
+msgid "Form"
+msgstr "පෝරමය"
+
+#: includes/class-quicksms-forms-admin.php:40
+msgid "Form messages"
+msgstr "පෝරම පණිවිඩ"
+
+#: includes/class-quicksms-woo-settings.php:53
+msgid "Hi {first_name}, the payment for order #{order_number} did not go through. Please try again. - {site_name}"
+msgstr "ආයුබෝවන් {first_name}, #{order_number} ඇණවුමේ ගෙවීම සාර්ථක නොවීය. කරුණාකර නැවත උත්සාහ කරන්න. - {site_name}"
+
+#: includes/class-quicksms-woo-settings.php:33
+msgid "Hi {first_name}, we received your order #{order_number} ({order_total}). Thank you! - {site_name}"
+msgstr "ආයුබෝවන් {first_name}, ඔබේ #{order_number} ඇණවුම ({order_total}) අපට ලැබුණා. ස්තූතියි! - {site_name}"
+
+#: includes/class-quicksms-woo-settings.php:41
+msgid "Hi {first_name}, your order #{order_number} is complete. Thank you for shopping with {site_name}."
+msgstr "ආයුබෝවන් {first_name}, ඔබේ #{order_number} ඇණවුම සම්පූර්ණයි. {site_name} සමඟ සාප්පු යාමට ස්තූතියි."
+
+#: includes/class-quicksms-woo-settings.php:37
+msgid "Hi {first_name}, your order #{order_number} is on hold until we receive your payment. - {site_name}"
+msgstr "ආයුබෝවන් {first_name}, ගෙවීම ලැබෙන තුරු ඔබේ #{order_number} ඇණවුම රඳවා ඇත. - {site_name}"
+
+#: includes/class-quicksms-woo-settings.php:45
+msgid "Hi {first_name}, your order #{order_number} was cancelled. - {site_name}"
+msgstr "ආයුබෝවන් {first_name}, ඔබේ #{order_number} ඇණවුම අවලංගු කරන ලදී. - {site_name}"
+
+#: includes/class-quicksms-woo-settings.php:49
+msgid "Hi {first_name}, your order #{order_number} was refunded. - {site_name}"
+msgstr "ආයුබෝවන් {first_name}, ඔබේ #{order_number} ඇණවුමේ මුදල ආපසු ගෙවන ලදී. - {site_name}"
+
+#: includes/class-quicksms-admin.php:219
+msgid "In QuickSMS, open Developers, Delivery webhook, and paste this address. Our team approves a new address, usually within a working day. It needs a site with https."
+msgstr "QuickSMS හි Developers > Delivery webhook විවෘත කර මෙම ලිපිනය අලවන්න. නව ලිපිනයක් අපගේ කණ්ඩායම අනුමත කරයි; සාමාන්‍යයෙන් වැඩ කරන දිනක් ඇතුළත. https සහිත අඩවියක් අවශ්‍ය වේ."
+
+#: includes/forms/class-quicksms-forms-wpforms.php:88
+msgid "In the text, [field-3] is replaced with what the visitor typed in field number 3 of the form (shortened, without links), and you can also use {site_name} and {form_title}. A form's field numbers are shown in the form builder."
+msgstr "පෙළෙහි, [field-3] යනු පෝරමයේ 3 වන ක්ෂේත්‍රයේ අමුත්තා ටයිප් කළ දෙයින් (කෙටි කර, සබැඳි රහිතව) ප්‍රතිස්ථාපනය වේ; ඔබට {site_name} සහ {form_title} ද භාවිතා කළ හැක. පෝරමයක ක්ෂේත්‍ර අංක පෝරම සාදනයේ (form builder) පෙන්වයි."
+
+#: includes/forms/class-quicksms-forms-cf7.php:73
+msgid "In the text, [field-name] is replaced with what the visitor typed in that field (shortened, without links), and you can also use {site_name} and {form_title}."
+msgstr "පෙළෙහි, [field-name] යනු එම ක්ෂේත්‍රයේ අමුත්තා ටයිප් කළ දෙයින් (කෙටි කර, සබැඳි රහිතව) ප්‍රතිස්ථාපනය වේ; ඔබට {site_name} සහ {form_title} ද භාවිතා කළ හැක."
+
+#. translators: 1: how long ago, 2: the status.
+#: includes/class-quicksms-admin.php:228
+#, php-format
+msgid "Last report received: %1$s ago (%2$s)."
+msgstr "අවසන් වාර්තාව ලැබුණේ %1$s කට පෙර (%2$s)."
+
+#: includes/class-quicksms-admin.php:176
+msgid "Leave as it is unless we told you otherwise."
+msgstr "අප වෙනත් ලෙස නොකියන්නේ නම් එය එලෙසම තබන්න."
+
+#: includes/class-quicksms-admin.php:206
+msgid "Message"
+msgstr "පණිවිඩය"
+
+#. translators: A text message to the shop owner. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-woo-settings.php:65
+msgid "New order #{order_number} ({order_total}) from {first_name} {last_name}."
+msgstr "නව ඇණවුමක් #{order_number} ({order_total}) - {first_name} {last_name} වෙතින්."
+
+#: includes/class-quicksms-woo-admin.php:79
+msgid "New order alert for you"
+msgstr "ඔබට නව ඇණවුම් දැනුම්දීම"
+
+#: includes/class-quicksms-forms-admin.php:53
+msgid "No forms found."
+msgstr "පෝරම හමු නොවීය."
+
+#: includes/class-quicksms-admin.php:230
+msgid "No report received yet."
+msgstr "තවම වාර්තාවක් ලැබී නැත."
+
+#. translators: 1: QuickSMS's explanation, 2: its error code.
+#: includes/class-quicksms-admin.php:66
+#, php-format
+msgid "Not sent: %1$s (%2$s)"
+msgstr "යැවුණේ නැත: %1$s (%2$s)"
+
+#: includes/class-quicksms-forms-admin.php:107
+msgid "Number"
+msgstr "අංකය"
+
+#: includes/class-quicksms-woo-settings.php:36
+msgid "On hold (waiting for payment)"
+msgstr "රඳවා ඇත (ගෙවීම බලාපොරොත්තුවෙන්)"
+
+#: includes/class-quicksms-admin.php:173
+msgid "Only for a key made with \"Require signed requests\". Leave empty otherwise."
+msgstr "\"Require signed requests\" සමඟ සාදන ලද යතුරක් සඳහා පමණි. නැතිනම් හිස්ව තබන්න."
+
+#: includes/class-quicksms-admin.php:174
+msgid "Only to receive delivery reports (see below). The signing secret shown in QuickSMS under Developers, Delivery webhook."
+msgstr "බෙදාහැරීමේ වාර්තා ලබා ගැනීමට පමණි (පහත බලන්න). QuickSMS හි Developers, Delivery webhook යටතේ පෙන්වන අත්සන් රහස."
+
+#. translators: %s: the action's name.
+#: includes/class-quicksms-admin.php:253
+#, php-format
+msgid "Or fire the action %s."
+msgstr "නැතහොත් %s ක්‍රියාව ක්‍රියාත්මක කරන්න."
+
+#. translators: The starting texts of the text messages to customers. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-woo-settings.php:32
+msgid "Order received (processing)"
+msgstr "ඇණවුම ලැබුණා (සකසමින්)"
+
+#: includes/class-quicksms-admin.php:244
+msgid "Other plugins and themes can send a message with:"
+msgstr "වෙනත් ප්ලගින සහ තේමාවලට පණිවිඩයක් යැවිය හැක්කේ මෙසේය:"
+
+#: includes/class-quicksms-woo-settings.php:52
+msgid "Payment failed"
+msgstr "ගෙවීම අසාර්ථකයි"
+
+#: includes/class-quicksms-forms-admin.php:70
+msgid "Phone field:"
+msgstr "දුරකථන ක්ෂේත්‍රය:"
+
+#: includes/class-quicksms-admin.php:202
+msgid "Phone number"
+msgstr "දුරකථන අංකය"
+
+#: includes/class-quicksms-admin.php:26 includes/class-quicksms-admin.php:26 includes/class-quicksms-admin.php:158
+msgid "QuickSMS"
+msgstr "QuickSMS"
+
+#: includes/class-quicksms-admin.php:176
+msgid "QuickSMS address"
+msgstr "QuickSMS ලිපිනය"
+
+#: includes/class-quicksms-admin.php:217
+msgid "QuickSMS can tell this site when a message is delivered or fails. With WooCommerce, the result is written on the order."
+msgstr "පණිවිඩයක් ලැබුණු විට හෝ අසාර්ථක වූ විට QuickSMS හට මෙම අඩවියට දැනුම් දිය හැක. WooCommerce සමඟ ප්‍රතිඵලය ඇණවුමේ සටහන් කෙරේ."
+
+#. translators: 1: phone number, 2: the text that was sent.
+#: includes/class-quicksms-woo.php:132
+#, php-format
+msgid "QuickSMS: message sent to %1$s: %2$s"
+msgstr "QuickSMS: %1$s වෙත පණිවිඩය යවන ලදී: %2$s"
+
+#. translators: 1: phone number, 2: QuickSMS's error code.
+#: includes/class-quicksms-woo-reports.php:64
+#, php-format
+msgid "QuickSMS: the message to %1$s was NOT delivered (%2$s)."
+msgstr "QuickSMS: %1$s වෙත පණිවිඩය ලැබුණේ නැත (%2$s)."
+
+#. translators: 1: phone number, 2: QuickSMS's explanation, 3: its error code.
+#: includes/class-quicksms-woo.php:116
+#, php-format
+msgid "QuickSMS: the message to %1$s was not sent: %2$s (%3$s)"
+msgstr "QuickSMS: %1$s වෙත පණිවිඩය යැවුණේ නැත: %2$s (%3$s)"
+
+#. translators: %s: phone number.
+#: includes/class-quicksms-woo-reports.php:61
+#, php-format
+msgid "QuickSMS: the message to %s was delivered."
+msgstr "QuickSMS: %s වෙත පණිවිඩය ලැබුණා."
+
+#: includes/class-quicksms-forms-admin.php:102
+msgid "Recent form messages"
+msgstr "මෑත පෝරම පණිවිඩ"
+
+#: includes/class-quicksms-woo-settings.php:48
+msgid "Refunded"
+msgstr "ආපසු ගෙවා ඇත"
+
+#: includes/class-quicksms-admin.php:179
+msgid "Remove saved keys"
+msgstr "සුරැකි යතුරු ඉවත් කරන්න"
+
+#: includes/class-quicksms-forms-admin.php:108
+msgid "Result"
+msgstr "ප්‍රතිඵලය"
+
+#: includes/class-quicksms-forms-admin.php:94
+msgid "Save form messages"
+msgstr "පෝරම පණිවිඩ සුරකින්න"
+
+#: includes/class-quicksms-woo-admin.php:91
+msgid "Save order messages"
+msgstr "ඇණවුම් පණිවිඩ සුරකින්න"
+
+#: includes/class-quicksms-admin.php:140
+msgid "Saved. Leave empty to keep it."
+msgstr "සුරැකිණි. තබා ගැනීමට හිස්ව තබන්න."
+
+#: includes/class-quicksms-admin.php:165
+msgid "Send SMS from WordPress through QuickSMS. Create an API key in your QuickSMS dashboard under Developers, and an approved sender ID under Sender IDs."
+msgstr "WordPress වෙතින් QuickSMS හරහා SMS යවන්න. ඔබේ QuickSMS ඩෑෂ්බෝඩ් එකේ Developers යටතේ API යතුරක් ද Sender IDs යටතේ අනුමත යවන්නාගේ ID එකක් ද සාදන්න."
+
+#: includes/class-quicksms-woo-admin.php:66
+msgid "Send a message"
+msgstr "පණිවිඩයක් යවන්න"
+
+#: includes/class-quicksms-admin.php:195
+msgid "Send a test message"
+msgstr "පරීක්ෂණ පණිවිඩයක් යවන්න"
+
+#: includes/class-quicksms-admin.php:210
+msgid "Send the test message"
+msgstr "පරීක්ෂණ පණිවිඩය යවන්න"
+
+#: includes/class-quicksms-admin.php:175
+msgid "Sender ID"
+msgstr "යවන්නාගේ ID"
+
+#: includes/class-quicksms-woo-admin.php:87
+msgid "Sent once per order, when it is paid or put on hold."
+msgstr "ඇණවුමකට එක් වරක්, එය ගෙවූ විට හෝ රඳවා තැබූ විට යැවේ."
+
+#. translators: 1: the message status, 2: the number of SMS parts, 3: the cost in credits.
+#: includes/class-quicksms-admin.php:70
+#, php-format
+msgid "Sent. Status: %1$s, %2$d SMS part(s), %3$d credits."
+msgstr "යැවිණි. තත්ත්වය: %1$s, SMS කොටස් %2$d, ක්‍රෙඩිට් %3$d."
+
+#: includes/class-quicksms-admin.php:46
+msgid "Settings"
+msgstr "සැකසුම්"
+
+#: includes/class-quicksms-admin.php:173
+msgid "Signing secret"
+msgstr "අත්සන් රහස"
+
+#: includes/class-quicksms-woo-admin.php:83
+msgid "Text me when a new order comes in"
+msgstr "නව ඇණවුමක් ලැබුණු විට මට SMS එකක් යවන්න"
+
+#: includes/class-quicksms-woo-admin.php:46
+msgid "Text the customer when an order reaches a status you turn on. Messages go to the billing phone number and are sent in the background, so checkout is never slowed down. Each one is noted on the order."
+msgstr "ඇණවුමක් ඔබ සක්‍රිය කළ තත්ත්වයකට පැමිණි විට ගනුදෙනුකරුට SMS යවන්න. පණිවිඩ යන්නේ බිල්පත් දුරකථන අංකයටයි; ඒවා පසුබිමේ යවන බැවින් checkout කිසිවිටෙක මන්දගාමී නොවේ. සෑම එකක්ම ඇණවුමේ සටහන් කෙරේ."
+
+#: includes/class-quicksms-forms-admin.php:66
+msgid "Text the visitor a confirmation"
+msgstr "අමුත්තාට තහවුරු කිරීමේ SMS එකක් යවන්න"
+
+#: includes/class-quicksms-forms-admin.php:44
+msgid "Text the visitor a confirmation when they send a form. Turn it on for a form, say which field holds their phone number, and write the text. It is sent after the form plugin accepts the form, and never twice to the same number within 10 minutes."
+msgstr "අමුත්තෙකු පෝරමයක් යවන විට ඔවුන්ට තහවුරු කිරීමේ SMS එකක් යවන්න. පෝරමයක් සඳහා එය සක්‍රිය කර, දුරකථන අංකය ඇත්තේ කුමන ක්ෂේත්‍රයේදැයි තෝරා, පෙළ ලියන්න. පෝරම ප්ලගිනය පෝරමය පිළිගත් පසු එය යැවෙන අතර, එකම අංකයට විනාඩි 10ක් ඇතුළත දෙවරක් නොයැවේ."
+
+#. translators: The starting text of a confirmation text message to a visitor. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-forms-settings.php:26
+msgid "Thanks for contacting {site_name}. We received your message and will get back to you soon."
+msgstr "{site_name} අමතා ඇති ඔබට ස්තූතියි. ඔබේ පණිවිඩය අපට ලැබුණා; අපි ඉක්මනින් පිළිතුරු දෙන්නෙමු."
+
+#. translators: 1: credits, 2: the same in rupees.
+#: includes/class-quicksms-admin.php:85
+#, php-format
+msgid "The key works. Balance: %1$s credits (Rs %2$s)."
+msgstr "යතුර වැඩ කරයි. ශේෂය: ක්‍රෙඩිට් %1$s (රු. %2$s)."
+
+#: includes/class-quicksms-admin.php:172
+msgid "The key you made in the QuickSMS dashboard. It is shown there only once."
+msgstr "ඔබ QuickSMS ඩෑෂ්බෝඩ් එකේ සාදන ලද යතුර. එය එහි පෙන්වන්නේ එක් වරක් පමණි."
+
+#: includes/class-quicksms-admin.php:175
+msgid "The name people see the message come from. It must be approved in your QuickSMS account."
+msgstr "පණිවිඩය එන්නේ යැයි මිනිසුන්ට පෙනෙන නම. එය ඔබේ QuickSMS ගිණුමේ අනුමත කර තිබිය යුතුය."
+
+#: includes/class-quicksms-admin.php:196
+msgid "This sends a real SMS and uses credits."
+msgstr "මෙය සැබෑ SMS එකක් යවන අතර ක්‍රෙඩිට් භාවිතා කරයි."
+
+#: includes/class-quicksms-forms-admin.php:105
+msgid "When"
+msgstr "කාලය"
+
+#: includes/class-quicksms-woo-admin.php:41
+msgid "WooCommerce order messages"
+msgstr "WooCommerce ඇණවුම් පණිවිඩ"
+
+#: includes/class-quicksms-admin.php:95
+msgid "You are not allowed to do this."
+msgstr "මෙය කිරීමට ඔබට අවසර නැත."
+
+#: includes/class-quicksms-woo-admin.php:50
+msgid "You can use:"
+msgstr "ඔබට භාවිතා කළ හැක:"
+
+#: includes/class-quicksms-woo-admin.php:86
+msgid "Your phone number"
+msgstr "ඔබේ දුරකථන අංකය"
+
+#: includes/class-quicksms-admin.php:131
+msgid "is set in wp-config.php, so it is not changed here."
+msgstr "wp-config.php හි සකසා ඇති බැවින් මෙහි වෙනස් නොකෙරේ."
+

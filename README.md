@@ -5,6 +5,7 @@ Send SMS from WordPress through [QuickSMS](https://quicksms.lk), the SMS gateway
 - A settings page for the API key, signing secret and sender ID, with a balance check and a test message
 - `quicksms_send()` so other plugins and themes can send an SMS with one line
 - WooCommerce order messages: text the customer when an order reaches a status you choose, and optionally text yourself for each new order
+- Sinhala and Tamil screens, order notes and starting texts
 - Form confirmations: text the visitor when they send a Contact Form 7 or WPForms form
 - Delivery reports: QuickSMS tells your site when a message is delivered or fails, and with WooCommerce the result is written on the order
 - Signed requests for keys that "require signed requests"
@@ -43,6 +44,14 @@ With WooCommerce active, **Settings > QuickSMS** has a "WooCommerce order messag
 - Works with WooCommerce's high-performance order storage.
 
 Send these messages only to people who have given you their number for order updates; that is your responsibility as the shop.
+
+## Languages
+
+The settings screen, the notes on orders and the starting texts of messages are available in English, Sinhala (`si_LK`) and Tamil (`ta_LK`, `ta_IN`). Choose the language under **Settings > General > Site Language**; the plugin follows it.
+
+The starting texts for order messages and form confirmations follow the site language too, and you can always write your own. Sinhala and Tamil texts are sent as Unicode SMS, which fit 70 characters a part instead of 160, so a message may cost more parts than the same text in English.
+
+To fix a translation or add a language: edit or copy `languages/quicksms-<locale>.po`, run `bin/i18n.py mo` to build the `.mo` file, and `bin/i18n.py check` to make sure nothing is missing and every `{placeholder}` is kept. `bin/i18n.py pot` rebuilds the template after the code's texts change.
 
 ## Form confirmations (Contact Form 7 and WPForms)
 

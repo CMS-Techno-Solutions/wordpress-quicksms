@@ -1,0 +1,374 @@
+# QuickSMS translation template.
+msgid ""
+msgstr ""
+"Project-Id-Version: QuickSMS 0.6.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CMS-Techno-Solutions/wordpress-quicksms/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: quicksms\n"
+
+#. translators: %s: how long ago, like "5 minutes".
+#: includes/class-quicksms-forms-admin.php:116
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:72
+msgid "(choose)"
+msgstr ""
+
+#: includes/forms/class-quicksms-forms-wpforms.php:73
+msgid "(no label)"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:172
+msgid "API key"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:42 includes/class-quicksms-woo-admin.php:43
+msgid "Add your API key and sender ID above first. Nothing is sent until they are saved."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:223
+msgid "An account has one delivery address. If another app already uses it, do not replace it; this site would then get that app's reports and the other app would stop getting its own."
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:44
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:192
+msgid "Check the balance"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:188
+msgid "Check the connection"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:40
+msgid "Completed"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:220
+msgid "Copy the signing secret shown there into \"Delivery report secret\" above and save."
+msgstr ""
+
+#. translators: 1: QuickSMS's explanation, 2: its error code.
+#: includes/class-quicksms-admin.php:81
+#, php-format
+msgid "Could not read the balance: %1$s (%2$s)"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:180
+msgid "Delete the saved API key and secrets when I save"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:222
+msgid "Delivery report address"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:174
+msgid "Delivery report secret"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:215
+msgid "Delivery reports"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:59
+msgid "Enter a phone number and a message."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:243
+msgid "For developers"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:106
+msgid "Form"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:40
+msgid "Form messages"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:53
+msgid "Hi {first_name}, the payment for order #{order_number} did not go through. Please try again. - {site_name}"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:33
+msgid "Hi {first_name}, we received your order #{order_number} ({order_total}). Thank you! - {site_name}"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:41
+msgid "Hi {first_name}, your order #{order_number} is complete. Thank you for shopping with {site_name}."
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:37
+msgid "Hi {first_name}, your order #{order_number} is on hold until we receive your payment. - {site_name}"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:45
+msgid "Hi {first_name}, your order #{order_number} was cancelled. - {site_name}"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:49
+msgid "Hi {first_name}, your order #{order_number} was refunded. - {site_name}"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:219
+msgid "In QuickSMS, open Developers, Delivery webhook, and paste this address. Our team approves a new address, usually within a working day. It needs a site with https."
+msgstr ""
+
+#: includes/forms/class-quicksms-forms-wpforms.php:88
+msgid "In the text, [field-3] is replaced with what the visitor typed in field number 3 of the form (shortened, without links), and you can also use {site_name} and {form_title}. A form's field numbers are shown in the form builder."
+msgstr ""
+
+#: includes/forms/class-quicksms-forms-cf7.php:73
+msgid "In the text, [field-name] is replaced with what the visitor typed in that field (shortened, without links), and you can also use {site_name} and {form_title}."
+msgstr ""
+
+#. translators: 1: how long ago, 2: the status.
+#: includes/class-quicksms-admin.php:228
+#, php-format
+msgid "Last report received: %1$s ago (%2$s)."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:176
+msgid "Leave as it is unless we told you otherwise."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:206
+msgid "Message"
+msgstr ""
+
+#. translators: A text message to the shop owner. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-woo-settings.php:65
+msgid "New order #{order_number} ({order_total}) from {first_name} {last_name}."
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:79
+msgid "New order alert for you"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:53
+msgid "No forms found."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:230
+msgid "No report received yet."
+msgstr ""
+
+#. translators: 1: QuickSMS's explanation, 2: its error code.
+#: includes/class-quicksms-admin.php:66
+#, php-format
+msgid "Not sent: %1$s (%2$s)"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:107
+msgid "Number"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:36
+msgid "On hold (waiting for payment)"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:173
+msgid "Only for a key made with \"Require signed requests\". Leave empty otherwise."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:174
+msgid "Only to receive delivery reports (see below). The signing secret shown in QuickSMS under Developers, Delivery webhook."
+msgstr ""
+
+#. translators: %s: the action's name.
+#: includes/class-quicksms-admin.php:253
+#, php-format
+msgid "Or fire the action %s."
+msgstr ""
+
+#. translators: The starting texts of the text messages to customers. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-woo-settings.php:32
+msgid "Order received (processing)"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:244
+msgid "Other plugins and themes can send a message with:"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:52
+msgid "Payment failed"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:70
+msgid "Phone field:"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:202
+msgid "Phone number"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:26 includes/class-quicksms-admin.php:26 includes/class-quicksms-admin.php:158
+msgid "QuickSMS"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:176
+msgid "QuickSMS address"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:217
+msgid "QuickSMS can tell this site when a message is delivered or fails. With WooCommerce, the result is written on the order."
+msgstr ""
+
+#. translators: 1: phone number, 2: the text that was sent.
+#: includes/class-quicksms-woo.php:132
+#, php-format
+msgid "QuickSMS: message sent to %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: phone number, 2: QuickSMS's error code.
+#: includes/class-quicksms-woo-reports.php:64
+#, php-format
+msgid "QuickSMS: the message to %1$s was NOT delivered (%2$s)."
+msgstr ""
+
+#. translators: 1: phone number, 2: QuickSMS's explanation, 3: its error code.
+#: includes/class-quicksms-woo.php:116
+#, php-format
+msgid "QuickSMS: the message to %1$s was not sent: %2$s (%3$s)"
+msgstr ""
+
+#. translators: %s: phone number.
+#: includes/class-quicksms-woo-reports.php:61
+#, php-format
+msgid "QuickSMS: the message to %s was delivered."
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:102
+msgid "Recent form messages"
+msgstr ""
+
+#: includes/class-quicksms-woo-settings.php:48
+msgid "Refunded"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:179
+msgid "Remove saved keys"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:108
+msgid "Result"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:94
+msgid "Save form messages"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:91
+msgid "Save order messages"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:140
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:165
+msgid "Send SMS from WordPress through QuickSMS. Create an API key in your QuickSMS dashboard under Developers, and an approved sender ID under Sender IDs."
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:66
+msgid "Send a message"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:195
+msgid "Send a test message"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:210
+msgid "Send the test message"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:175
+msgid "Sender ID"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:87
+msgid "Sent once per order, when it is paid or put on hold."
+msgstr ""
+
+#. translators: 1: the message status, 2: the number of SMS parts, 3: the cost in credits.
+#: includes/class-quicksms-admin.php:70
+#, php-format
+msgid "Sent. Status: %1$s, %2$d SMS part(s), %3$d credits."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:46
+msgid "Settings"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:173
+msgid "Signing secret"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:83
+msgid "Text me when a new order comes in"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:46
+msgid "Text the customer when an order reaches a status you turn on. Messages go to the billing phone number and are sent in the background, so checkout is never slowed down. Each one is noted on the order."
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:66
+msgid "Text the visitor a confirmation"
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:44
+msgid "Text the visitor a confirmation when they send a form. Turn it on for a form, say which field holds their phone number, and write the text. It is sent after the form plugin accepts the form, and never twice to the same number within 10 minutes."
+msgstr ""
+
+#. translators: The starting text of a confirmation text message to a visitor. Keep the words in {curly braces} as they are.
+#: includes/class-quicksms-forms-settings.php:26
+msgid "Thanks for contacting {site_name}. We received your message and will get back to you soon."
+msgstr ""
+
+#. translators: 1: credits, 2: the same in rupees.
+#: includes/class-quicksms-admin.php:85
+#, php-format
+msgid "The key works. Balance: %1$s credits (Rs %2$s)."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:172
+msgid "The key you made in the QuickSMS dashboard. It is shown there only once."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:175
+msgid "The name people see the message come from. It must be approved in your QuickSMS account."
+msgstr ""
+
+#: includes/class-quicksms-admin.php:196
+msgid "This sends a real SMS and uses credits."
+msgstr ""
+
+#: includes/class-quicksms-forms-admin.php:105
+msgid "When"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:41
+msgid "WooCommerce order messages"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:95
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:50
+msgid "You can use:"
+msgstr ""
+
+#: includes/class-quicksms-woo-admin.php:86
+msgid "Your phone number"
+msgstr ""
+
+#: includes/class-quicksms-admin.php:131
+msgid "is set in wp-config.php, so it is not changed here."
+msgstr ""

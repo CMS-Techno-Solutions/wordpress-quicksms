@@ -3,7 +3,7 @@
  * Plugin Name:       QuickSMS
  * Plugin URI:        https://github.com/CMS-Techno-Solutions/wordpress-quicksms
  * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): WooCommerce order messages, Contact Form 7 and WPForms confirmations, delivery reports, signed requests, a test-send page and a simple function other plugins and themes can call.
- * Version:           0.5.0
+ * Version:           0.6.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            CMS Techno Solutions
@@ -11,14 +11,23 @@
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       quicksms
+ * Domain Path:       /languages
  *
  * @package QuickSMS
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QUICKSMS_VERSION', '0.5.0' );
+define( 'QUICKSMS_VERSION', '0.6.0' );
 define( 'QUICKSMS_FILE', __FILE__ );
+
+// Sinhala and Tamil (and any other language put in /languages).
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'quicksms', false, dirname( plugin_basename( QUICKSMS_FILE ) ) . '/languages' );
+	}
+);
 
 require_once __DIR__ . '/includes/class-quicksms-signature.php';
 require_once __DIR__ . '/includes/class-quicksms-exception.php';

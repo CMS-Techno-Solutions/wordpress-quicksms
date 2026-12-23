@@ -81,14 +81,14 @@ class FormMessagesTest extends TestCase {
 
 		$this->assertSame( array( 'cf7:7', 'wpf:8' ), array_keys( $clean ) );
 		$this->assertSame( '', $clean['cf7:7']['field'] );
-		$this->assertSame( Quicksms_Forms_Settings::DEFAULT_TEMPLATE, $clean['cf7:7']['template'] );
+		$this->assertSame( Quicksms_Forms_Settings::default_template(), $clean['cf7:7']['template'] );
 		$this->assertFalse( $clean['wpf:8']['enabled'] );
 		$this->assertSame( 'field-1', $clean['wpf:8']['field'] );
 		$this->assertSame( Quicksms_Forms_Settings::MAX_TEMPLATE, mb_strlen( $clean['wpf:8']['template'] ) );
 	}
 
 	public function test_a_form_nobody_set_up_is_off() {
-		$this->assertSame( array( 'enabled' => false, 'field' => '', 'template' => Quicksms_Forms_Settings::DEFAULT_TEMPLATE ), Quicksms_Forms_Settings::get( 'cf7:99' ) );
+		$this->assertSame( array( 'enabled' => false, 'field' => '', 'template' => Quicksms_Forms_Settings::default_template() ), Quicksms_Forms_Settings::get( 'cf7:99' ) );
 	}
 
 	// ---- a submission ----

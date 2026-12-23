@@ -16,8 +16,15 @@ final class Quicksms_Forms_Settings {
 	const OPTION       = 'quicksms_forms';
 	const MAX_TEMPLATE = 480;
 
-	/** Written in the owner's own words afterwards; no field names, so it works for any form. */
-	const DEFAULT_TEMPLATE = 'Thanks for contacting {site_name}. We received your message and will get back to you soon.';
+	/**
+	 * The starting text: no field names, so it works for any form. The owner writes their own afterwards.
+	 *
+	 * @return string
+	 */
+	public static function default_template() {
+		/* translators: The starting text of a confirmation text message to a visitor. Keep the words in {curly braces} as they are. */
+		return __( 'Thanks for contacting {site_name}. We received your message and will get back to you soon.', 'quicksms' );
+	}
 
 	/**
 	 * The settings key of a form: the form plugin and the form's number, like cf7:7 or wpf:12.
@@ -47,7 +54,7 @@ final class Quicksms_Forms_Settings {
 		return array(
 			'enabled'  => ! empty( $row['enabled'] ),
 			'field'    => isset( $row['field'] ) && is_string( $row['field'] ) ? $row['field'] : '',
-			'template' => isset( $row['template'] ) && is_string( $row['template'] ) && '' !== trim( $row['template'] ) ? $row['template'] : self::DEFAULT_TEMPLATE,
+			'template' => isset( $row['template'] ) && is_string( $row['template'] ) && '' !== trim( $row['template'] ) ? $row['template'] : self::default_template(),
 		);
 	}
 
@@ -73,7 +80,7 @@ final class Quicksms_Forms_Settings {
 				'enabled'  => ! empty( $row['enabled'] ),
 				// A form field key: letters, digits, dash and underscore.
 				'field'    => preg_match( '/^[A-Za-z0-9_-]{1,60}$/', $field ) ? $field : '',
-				'template' => '' === $template ? self::DEFAULT_TEMPLATE : mb_substr( $template, 0, self::MAX_TEMPLATE ),
+				'template' => '' === $template ? self::default_template() : mb_substr( $template, 0, self::MAX_TEMPLATE ),
 			);
 		}
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.0
+
+- Sinhala (`si_LK`) and Tamil (`ta_LK`, `ta_IN`) for the settings screen, order notes and messages. The plugin follows the site language.
+- The starting texts of order messages and form confirmations are translated too (still yours to change). Sinhala and Tamil SMS use Unicode, so fewer characters fit in a part.
+- `bin/i18n.py` builds the template, compiles the `.mo` files and checks that no text is missing and no `{placeholder}` was changed; the tests check the same.
+- Starting texts are now read through `Quicksms_Woo_Settings::admin_template()` and `Quicksms_Forms_Settings::default_template()` (they were constants).
+
 ## v0.5.0
 
 - WPForms (Lite and Pro) confirmations, next to Contact Form 7. Fields are written `[field-3]` for field number 3.
