@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       QuickSMS
  * Plugin URI:        https://github.com/CMS-Techno-Solutions/wordpress-quicksms
- * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): WooCommerce order messages, delivery reports, signed requests, a test-send page and a simple function other plugins and themes can call.
- * Version:           0.3.0
+ * Description:       Send SMS from WordPress through QuickSMS (quicksms.lk): WooCommerce order messages, Contact Form 7 confirmations, delivery reports, signed requests, a test-send page and a simple function other plugins and themes can call.
+ * Version:           0.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            CMS Techno Solutions
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QUICKSMS_VERSION', '0.3.0' );
+define( 'QUICKSMS_VERSION', '0.4.0' );
 define( 'QUICKSMS_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-quicksms-signature.php';
@@ -25,6 +25,7 @@ require_once __DIR__ . '/includes/class-quicksms-exception.php';
 require_once __DIR__ . '/includes/class-quicksms-client.php';
 require_once __DIR__ . '/includes/class-quicksms-settings.php';
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/class-quicksms-woo-template.php';
 require_once __DIR__ . '/includes/class-quicksms-webhook.php';
 Quicksms_Webhook::init();
 
@@ -61,6 +62,26 @@ add_action(
 		if ( is_admin() ) {
 			require_once __DIR__ . '/includes/class-quicksms-woo-admin.php';
 			Quicksms_Woo_Admin::init();
+		}
+	},
+	20
+);
+
+// Form messages, only when Contact Form 7 is there.
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( ! defined( 'WPCF7_VERSION' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/includes/class-quicksms-forms-settings.php';
+		require_once __DIR__ . '/includes/class-quicksms-forms.php';
+		Quicksms_Forms::init();
+
+		if ( is_admin() ) {
+			require_once __DIR__ . '/includes/class-quicksms-forms-admin.php';
+			Quicksms_Forms_Admin::init();
 		}
 	},
 	20

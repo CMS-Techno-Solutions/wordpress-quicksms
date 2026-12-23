@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0
+
+- Contact Form 7 confirmations: text the visitor at the number they typed, with your own wording and `[field]` values. Turn it on per form, choose the phone field, write the text.
+- Limits against misuse: one message per number and form every 10 minutes, 30 form messages an hour on the site (filterable), links removed from typed values, sent only after Contact Form 7's own spam checks.
+- A list of the last 20 form messages on the settings page, with the number hidden except its last 3 digits, updated by delivery reports.
+
 ## v0.3.0
 
 - Delivery reports: a signed receiver at `/wp-json/quicksms/v1/delivery`. Only a report with a valid signature under 5 minutes old is accepted; with no secret saved, none is.

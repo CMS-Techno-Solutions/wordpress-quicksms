@@ -4,7 +4,7 @@ Tags: sms, sri lanka, notifications, quicksms
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -17,6 +17,7 @@ QuickSMS is an SMS gateway for Sri Lanka. This plugin connects WordPress to your
 * A settings page for your API key, signing secret and sender ID
 * A balance check and a test message
 * WooCommerce order messages: text the customer when an order reaches a status you choose, and optionally text yourself for each new order
+* Contact Form 7 confirmations: text the visitor when they send a form
 * Delivery reports: the result of each message is written on the WooCommerce order
 * `quicksms_send()` so other plugins and themes can send an SMS with one line
 * Signed requests, and a reference on every send so a repeated try never sends or charges twice
@@ -32,6 +33,9 @@ You need a QuickSMS account, an API key and an approved sender ID: https://quick
 To keep the key out of the database, add this to wp-config.php instead: `define( 'QUICKSMS_API_KEY', '...' );` (and `QUICKSMS_SIGNING_SECRET`, `QUICKSMS_SENDER_ID`).
 
 == Changelog ==
+
+= 0.4.0 =
+Contact Form 7 confirmations by text.
 
 = 0.3.0 =
 Delivery reports from QuickSMS, written on WooCommerce orders.

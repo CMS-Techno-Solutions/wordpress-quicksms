@@ -55,6 +55,46 @@ class WP_REST_Request {
 	}
 }
 
+function get_transient( $key ) {
+	return isset( $GLOBALS['quicksms_test']['transients'][ $key ] ) ? $GLOBALS['quicksms_test']['transients'][ $key ] : false;
+}
+
+function set_transient( $key, $value, $expiry = 0 ) {
+	$GLOBALS['quicksms_test']['transients'][ $key ] = $value;
+
+	return true;
+}
+
+/** A stand-in for Contact Form 7's submission: the test sets $GLOBALS['quicksms_test']['posted']. */
+class WPCF7_Submission {
+	public static function get_instance() {
+		return isset( $GLOBALS['quicksms_test']['posted'] ) ? new self() : null;
+	}
+
+	public function get_posted_data() {
+		return $GLOBALS['quicksms_test']['posted'];
+	}
+}
+
+/** A stand-in for WPCF7_ContactForm. */
+class Fake_Form {
+	public $form_id;
+	public $form_title;
+
+	public function __construct( $id = 7, $title = 'Contact us' ) {
+		$this->form_id    = $id;
+		$this->form_title = $title;
+	}
+
+	public function id() {
+		return $this->form_id;
+	}
+
+	public function title() {
+		return $this->form_title;
+	}
+}
+
 function update_option( $name, $value, $autoload = null ) {
 	$GLOBALS['quicksms_test']['options'][ $name ] = $value;
 
@@ -137,4 +177,6 @@ require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-template.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-webhook.php';
 require_once dirname( __DIR__ ) . '/includes/class-quicksms-woo-reports.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-forms-settings.php';
+require_once dirname( __DIR__ ) . '/includes/class-quicksms-forms.php';
 require_once __DIR__ . '/fake-order.php';
