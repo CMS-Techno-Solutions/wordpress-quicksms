@@ -37,6 +37,8 @@ What is sent, and when:
 
 Nothing is sent from visitors' browsers, and nothing is sent until one of the actions above happens.
 
+QuickSMS terms of use: https://quicksms.lk/terms
+
 QuickSMS privacy policy: https://quicksms.lk/privacy
 
 == Installation ==
